@@ -54,9 +54,18 @@ place in the break.
 
 [Build and install](docs/build.md) · [Audio and animation](docs/architecture.md) · [Development and releases](docs/development.md)
 
-## Credits
+## Music credits
+
+- **Drum loop** — Gregory Coleman played the [Amen break](https://www.reasonstudios.com/news/post/jungle-101-the-beat)
+  on **The Winstons**’ 1969 recording of “Amen, Brother.”
+- **Vocal pads** — **Bobby Byrd** shouts “Yeah!” (Q) and **James Brown**
+  shouts “Woo!” (W) on **Lyn Collins**’ 1972 single
+  [“Think (About It)”](https://splice.com/blog/one-shots-lyn-collins/).
+  Brown also wrote and produced the song.
+
+## Artwork, type and licensing
 
 The original code and documentation use [CC0 1.0](LICENSE).
 The [Dancing Banana](https://trymstene.com/dancing-banana-gif-meme/) is by Trym Stene.
-[Dogica Pixel](assets/font/OFL.txt) is by Roberto Mocci. The three audio samples
-come from the 2024 project. See [NOTICE](NOTICE) for asset credits and terms.
+[Dogica Pixel](assets/font/OFL.txt) is by Roberto Mocci.
+See [NOTICE](NOTICE) for recording credits and asset terms.
