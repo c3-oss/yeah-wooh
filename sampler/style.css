@@ -8,6 +8,7 @@ body {
     radial-gradient(ellipse at 42% 26%,#faf9f4,#e6e3da);
   -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
 }
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .symbols {position:absolute;width:0;height:0}
 svg {display:block;fill:currentColor}
 button,input {cursor:pointer;touch-action:manipulation;color:inherit;font:inherit}
@@ -69,7 +70,7 @@ h1 {width:26em;margin:0 auto 0 0;font:inherit}
 #played {fill:#ff9568;clip-path:inset(0 100% 0 0)}
 #needle {position:absolute;top:0;bottom:0;left:0;width:2px;background:#ff8754;box-shadow:0 0 .5em #ff794a88}
 #needle:before {content:'';position:absolute;top:0;left:-.4em;border:.5em solid transparent;border-top:.7em solid #ff8754}
-#error {position:absolute;bottom:1em;left:1em;right:1em;padding:1em;background:#3b2732;font:600 1.5em Arial;text-align:center}
+#error {position:absolute;bottom:1em;left:1em;right:1em;padding:1em;background:#3b2732;font:600 1.5em Arial,sans-serif;text-align:center}
 .controls {height:12em;gap:3.6em}
 .key {
   --face:#eeece3;--edge:#b2afa5;--depth:.4em;
@@ -96,7 +97,7 @@ kbd {border:1.5px solid;border-radius:.3em;display:grid;place-items:center}
 .volume {width:14em;gap:1em}
 label {position:absolute;top:-.15em;left:0;font-size:1.25em;letter-spacing:.13em;color:#514f4c}
 .step {width:4em;flex-shrink:0}
-.step::first-line {font:600 2.4em Arial}
+.step::first-line {font:600 2.4em Arial,sans-serif}
 #mute {width:2.6em;flex-shrink:0}
 #mute.muted path+path {opacity:.15}
 input {

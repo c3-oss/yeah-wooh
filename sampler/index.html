@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-US">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,7 +21,7 @@
 </svg>
 <main aria-label="Yeah! Wooh!">
   <header>
-    <h1 aria-label="Yeah! Wooh!">
+    <h1><span class="sr-only">Yeah! Wooh!</span>
       <svg viewBox="-8 -2 350 34" aria-hidden="true">
         <g transform="skewX(-13)">
           <path fill="#ff6436" d="M0 0h11v30H0z"/>
@@ -40,7 +40,7 @@
         AMEN BREAK
         <div id="beats"></div>
       </div>
-      <button id="reset" title="Reset to 130 BPM (0)" aria-label="Reset playback speed">
+      <button type="button" id="reset" title="Reset to 130 BPM (0)" aria-label="Reset playback speed">
         <b id="bpm">130</b> BPM
         <span id="rate">1.00x</span>
       </button>
@@ -71,30 +71,30 @@
     </div>
   </section>
   <section class="controls" aria-label="Controls">
-    <button id="play" class="key" aria-keyshortcuts="Space" title="Play or pause (Space)">
+    <button type="button" id="play" class="key" aria-keyshortcuts="Space" title="Play or pause (Space)">
       <svg viewBox="0 0 20 20"><path d="M3 1 19 10 3 19Z"/><path d="M2 2h6v16H2zm10 0h6v16h-6z"/></svg>
       <span>PLAY</span><kbd>␣</kbd>
     </button>
     <div class="tempo">
       <label for="speed">TEMPO</label>
-      <button class="key step" id="slower" aria-label="Slow down" aria-keyshortcuts="ArrowDown" title="Slow down (↓)">−</button>
+      <button type="button" class="key step" id="slower" aria-label="Slow down" aria-keyshortcuts="ArrowDown" title="Slow down (↓)">−</button>
       <input id="speed" type="range" min="70" max="170" value="100">
-      <button class="key step" id="faster" aria-label="Speed up" aria-keyshortcuts="ArrowUp" title="Speed up (↑)">+</button>
+      <button type="button" class="key step" id="faster" aria-label="Speed up" aria-keyshortcuts="ArrowUp" title="Speed up (↑)">+</button>
     </div>
     <div class="volume">
       <label for="volume">VOLUME</label>
-      <button id="mute" aria-label="Mute" title="Mute (M)" aria-keyshortcuts="M">
+      <button type="button" id="mute" aria-label="Mute" title="Mute (M)" aria-keyshortcuts="M">
         <svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
       </button>
       <input id="volume" type="range" min="0" max="100" value="70">
     </div>
   </section>
   <section class="pads" aria-label="Samples">
-    <button class="key pad" aria-label="Yeah!" aria-keyshortcuts="Q">
+    <button type="button" class="key pad" aria-label="Yeah!" aria-keyshortcuts="Q">
       <kbd>Q</kbd><i></i>
       <svg viewBox="-8 -2 140 34"><use href="#yeah" transform="skewX(-13)"/></svg>
     </button>
-    <button class="key pad" aria-label="Wooh!" aria-keyshortcuts="W">
+    <button type="button" class="key pad" aria-label="Wooh!" aria-keyshortcuts="W">
       <kbd>W</kbd><i></i>
       <svg viewBox="-8 -2 157 34"><use href="#wooh" transform="skewX(-13)"/></svg>
     </button>
