@@ -1,0 +1,62 @@
+# Yeah! Wooh!
+
+[![Lint](https://github.com/c3-oss/yeah-wooh/actions/workflows/lint.yml/badge.svg)](https://github.com/c3-oss/yeah-wooh/actions/workflows/lint.yml)
+[![Test](https://github.com/c3-oss/yeah-wooh/actions/workflows/test.yml/badge.svg)](https://github.com/c3-oss/yeah-wooh/actions/workflows/test.yml)
+[![Release](https://github.com/c3-oss/yeah-wooh/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/yeah-wooh/actions/workflows/release.yml)
+![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Web-302a44)
+
+A pocket sampler for the Amen Break, two vocal hits and one dancing banana.
+
+<p align="center">
+  <img src="docs/images/sampler.png" width="820" alt="Yeah! Wooh! playing the Amen Break at 130 BPM with orange and purple vocal pads">
+</p>
+
+Press **Space** to start. Tap **Q** on the first beat and **W** on the next.
+Hold **↑** while the loop plays. The drums and voices rise in pitch together,
+and the banana keeps dancing right through the tempo change.
+
+## Get the sampler
+
+Get a build from [GitHub Releases](https://github.com/c3-oss/yeah-wooh/releases)
+or download an artifact from a [successful test run](https://github.com/c3-oss/yeah-wooh/actions/workflows/test.yml).
+Unzip the artifact first if you downloaded it from Actions.
+
+| Platform | Package | Start playing |
+| --- | --- | --- |
+| Web | `web.zip` | Extract and open `index.html` in Chrome. Everything runs offline. |
+| macOS 14+ | `darwin_universal.zip` | Extract and open `Yeah-Wooh.app` on Apple silicon or Intel. |
+| Ubuntu 24.04 | `linux_amd64.deb` or `linux_arm64.deb` | Install with APT and launch **Yeah! Wooh!** from the app menu. |
+| Linux archive | `linux_amd64.tar.gz` or `linux_arm64.tar.gz` | Install the [runtime libraries](docs/build.md#linux), extract and run `./yeah-wooh`. |
+
+The macOS app uses an ad hoc signature. Gatekeeper may block downloaded copies.
+The [build guide](docs/build.md) covers local builds and installation.
+
+## Play
+
+| Keyboard | On screen | What happens |
+| --- | --- | --- |
+| Space | Play / Pause | Start the loop or resume from the same position. |
+| Q / W | Yeah! / Wooh! | Fire either sample, stack hits or play both together. |
+| ↑ / ↓ | + / − | Change speed in 0.10× steps. Drag Tempo for finer control. |
+| 0 | BPM display | Return to 130 BPM. |
+| M | Speaker | Mute or restore the previous volume. |
+
+<p align="center">
+  <img src="docs/images/loop.gif" width="668" alt="The playhead and eight dance poses moving in sync with the eight-beat loop">
+</p>
+
+## Under the hood
+
+The sampler grew out of a 2024 desktop experiment. A single C mixer now drives
+the native apps and a WebAssembly audio worklet. It reads between samples and
+smooths speed changes over time, so even a jump from 91 to 221 BPM keeps your
+place in the break.
+
+[Build and install](docs/build.md) · [Audio and animation](docs/architecture.md) · [Development and releases](docs/development.md)
+
+## Credits
+
+The original code and documentation use [CC0 1.0](LICENSE).
+The [Dancing Banana](https://trymstene.com/dancing-banana-gif-meme/) is by Trym Stene.
+[Dogica Pixel](assets/font/OFL.txt) is by Roberto Mocci. The three audio samples
+come from the 2024 project. See [NOTICE](NOTICE) for asset credits and terms.
