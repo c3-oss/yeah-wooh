@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yeah! Wooh!</title>
+<style>{{CSS}}</style>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="Y" d="M0 0h10l5 11 5-11h10L20 20v10H10V20Z"/>
+    <path id="E" d="M0 0h24v7H9v4h14v7H9v5h15v7H0Z"/>
+    <path id="A" fill-rule="evenodd" d="M0 30 9 0h13l9 30H21l-1.3-5h-8.5L10 30ZM13 18h5L15.5 8Z"/>
+    <path id="H" d="M0 0h9.5v11H18V0h9.5v30H18V19H9.5v11H0Z"/>
+    <path id="W" d="M0 0h9.5l2 18L15 0h10l3.5 18 2-18H40l-6 30H23l-3-16-3 16H6Z"/>
+    <path id="O" fill-rule="evenodd" d="M15-.5Q30-.5 30 15T15 30.5 0 15 15-.5ZM15 7Q10 7 10 15T15 23 20 15 15 7Z"/>
+    <path id="bang" d="M0 0h10L9 20H1ZM.6 22.5h8.8V30H.6Z"/>
+    <g id="yeah"><use href="#Y"/><use href="#E" x="31"/><use href="#A" x="56"/><use href="#H" x="89"/><use href="#bang" x="120"/></g>
+    <g id="wooh"><use href="#W"/><use href="#O" x="41"/><use href="#O" x="73"/><use href="#H" x="106"/><use href="#bang" x="137"/></g>
+    <path id="star" d="M6 0h3v4h2v2h4v3h-4v2H9v4H6v-4H4V9H0V6h4V4h2Z"/>
+    <path id="note" d="M6 3h4V2h5V1h5V0h3v15h-2v2h-5v-2h-2v-4h2V9h5V5h-5v1h-5v1H8v11H6v2H1v-2h-2v-4h2v-2h5Z"/>
+  </defs>
+</svg>
+<main aria-label="Yeah! Wooh!">
+  <header>
+    <h1 aria-label="Yeah! Wooh!">
+      <svg viewBox="-8 -2 350 34" aria-hidden="true">
+        <g transform="skewX(-13)">
+          <path fill="#ff6436" d="M0 0h11v30H0z"/>
+          <path fill="#ffab2e" d="M14 0h11v30H14z"/>
+          <path fill="#9f83ea" d="M28 0h11v30H28z"/>
+          <use href="#yeah" x="48"/><use href="#wooh" x="188"/>
+        </g>
+      </svg>
+    </h1>
+    <span class="model">YW-01</span><div class="grille"></div>
+  </header>
+  <section class="bezel" aria-label="Loop">
+    <div class="screen">
+      <div class="track">
+        <svg viewBox="0 0 22 16"><path d="M0 0h22v16H0z" fill="currentColor"/><rect x="3" y="3" width="16" height="7" rx="3" fill="#252331"/><path d="M4 16l2-4h10l2 4Z" fill="#252331"/><path d="M5 5h3v3H5zm9 0h3v3h-3z" fill="currentColor"/></svg>
+        AMEN BREAK
+        <div id="beats"></div>
+      </div>
+      <button id="reset" title="Reset to 130 BPM (0)" aria-label="Reset playback speed">
+        <b id="bpm">130</b> BPM
+        <span id="rate">1.00x</span>
+      </button>
+      <div class="stage" aria-hidden="true">
+        <svg class="sky" viewBox="0 0 600 154" preserveAspectRatio="none">
+          <use href="#star" x="99" y="98" fill="#b499ff"/>
+          <use href="#star" x="188" y="16" fill="#ffe369"/>
+          <use href="#star" x="410" y="113" fill="#ff8760"/>
+          <use href="#star" x="495" y="79" fill="#ffe369"/>
+          <use href="#star" x="389" y="17" fill="#b499ff"/>
+          <use href="#star" transform="translate(220,122) scale(.55)" fill="#fff"/>
+          <use href="#star" transform="translate(51,126) scale(.5)" fill="#fff"/>
+          <use href="#star" transform="translate(547,111) scale(.6)" fill="#aa99ff"/>
+          <use href="#note" x="167" y="72" fill="#ff8760"/>
+          <use href="#note" x="425" y="49" fill="#b499ff"/>
+        </svg>
+        <div class="shadow"></div>
+        <canvas width="500" height="500" id="banana"></canvas>
+        <div id="shout"></div>
+      </div>
+      <div class="wave">
+        <svg viewBox="0 0 640 52" preserveAspectRatio="none">
+          <path id="bars"/><path id="played"/>
+        </svg>
+        <div id="needle"></div>
+      </div>
+      <output id="error" hidden></output>
+    </div>
+  </section>
+  <section class="controls" aria-label="Controls">
+    <button id="play" class="key" aria-keyshortcuts="Space" title="Play or pause (Space)">
+      <svg viewBox="0 0 20 20"><path d="M3 1 19 10 3 19Z"/><path d="M2 2h6v16H2zm10 0h6v16h-6z"/></svg>
+      <span>PLAY</span><kbd>␣</kbd>
+    </button>
+    <div class="tempo">
+      <label for="speed">TEMPO</label>
+      <button class="key step" id="slower" aria-label="Slow down" aria-keyshortcuts="ArrowDown" title="Slow down (↓)">−</button>
+      <input id="speed" type="range" min="70" max="170" value="100">
+      <button class="key step" id="faster" aria-label="Speed up" aria-keyshortcuts="ArrowUp" title="Speed up (↑)">+</button>
+    </div>
+    <div class="volume">
+      <label for="volume">VOLUME</label>
+      <button id="mute" aria-label="Mute" title="Mute (M)" aria-keyshortcuts="M">
+        <svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
+      <input id="volume" type="range" min="0" max="100" value="70">
+    </div>
+  </section>
+  <section class="pads" aria-label="Samples">
+    <button class="key pad" aria-label="Yeah!" aria-keyshortcuts="Q">
+      <kbd>Q</kbd><i></i>
+      <svg viewBox="-8 -2 140 34"><use href="#yeah" transform="skewX(-13)"/></svg>
+    </button>
+    <button class="key pad" aria-label="Wooh!" aria-keyshortcuts="W">
+      <kbd>W</kbd><i></i>
+      <svg viewBox="-8 -2 157 34"><use href="#wooh" transform="skewX(-13)"/></svg>
+    </button>
+  </section>
+</main>
+<script>
+'use strict'
+const frames = {{FRAMES}}, peaks = {{PEAKS}}
+{{AUDIO}}
+{{UI}}
+</script>
+</html>
