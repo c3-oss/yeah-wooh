@@ -1,5 +1,7 @@
 # Development and releases
 
+[Documentation index](README.md)
+
 Start with the [build dependencies](build.md) for your platform and Node.js 24.
 Write code, documentation and commit messages in US English. Use
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and keep
