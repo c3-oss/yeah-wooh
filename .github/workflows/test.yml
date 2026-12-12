@@ -1,0 +1,65 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  platform:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux_amd64, runner: ubuntu-24.04 }
+          - { target: linux_arm64, runner: ubuntu-24.04-arm }
+          - { target: darwin_universal, runner: macos-15 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build and compare native audio with WebAssembly
+        run: make -j2 all test
+      - name: Exercise offline playback, keyboard and touch
+        if: matrix.target == 'linux_amd64'
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm test
+      - name: Build packages
+        run: make package
+      - name: Install and exercise Linux packages
+        if: runner.os == 'Linux'
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          test "$(dpkg-deb -f dist/packages/*.deb Architecture)" = "${TARGET#linux_}"
+          sudo dpkg -i dist/packages/*.deb
+          dbus-run-session -- xvfb-run -a bash scripts/linux-smoke.sh /usr/bin/yeah-wooh
+          tar -xzf dist/packages/*.tar.gz -C build
+          cmp /usr/bin/yeah-wooh build/yeah-wooh_*_linux_*/yeah-wooh
+      - name: Verify the universal app archive
+        if: runner.os == 'macOS'
+        run: |
+          ditto -x -k dist/packages/*_darwin_universal.zip build/unpacked
+          codesign --verify --strict build/unpacked/Yeah-Wooh.app
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: package-${{ matrix.target }}
+          path: dist/packages/*_${{ matrix.target }}.*
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: matrix.target == 'linux_amd64'
+        with:
+          name: package-web
+          path: dist/packages/*_web.zip
+          if-no-files-found: error
+          retention-days: 7
