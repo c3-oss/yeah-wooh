@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Yeah! Wooh!
+Comment=Play a breakbeat and trigger vocal samples
+Exec=yeah-wooh
+Icon=yeah-wooh
+Terminal=false
+Categories=AudioVideo;Audio;Music;
