@@ -1,5 +1,7 @@
 # Audio and animation
 
+[Documentation index](README.md)
+
 The drum loop is eight beats long. Each beat contains one complete eight-frame
 dance. The audio cursor drives the playhead, beat lights and banana, so the
 screen can skip a frame without losing its place in the bar.

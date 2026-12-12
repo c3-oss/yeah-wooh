@@ -1,11 +1,12 @@
-# Yeah! Wooh!
+# `yeah-wooh`
 
-[![Lint](https://github.com/c3-oss/yeah-wooh/actions/workflows/lint.yml/badge.svg)](https://github.com/c3-oss/yeah-wooh/actions/workflows/lint.yml)
-[![Test](https://github.com/c3-oss/yeah-wooh/actions/workflows/test.yml/badge.svg)](https://github.com/c3-oss/yeah-wooh/actions/workflows/test.yml)
-[![Release](https://github.com/c3-oss/yeah-wooh/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/yeah-wooh/actions/workflows/release.yml)
+[![Lint][lint-shield]][lint-url]
+[![Test][test-shield]][test-url]
+[![Release][release-shield]][release-url]
+
+> a pocket sampler for the Amen Break, two vocal hits and one dancing banana
+
 ![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Web-302a44)
-
-A pocket sampler for the Amen Break, two vocal hits and one dancing banana.
 
 **[Play in your browser](https://c3-oss.github.io/yeah-wooh/)** · Press **Space** or tap **Play** to start the audio.
 
@@ -18,6 +19,13 @@ A pocket sampler for the Amen Break, two vocal hits and one dancing banana.
 Tap **Q** on the first beat and **W** on the next.
 Hold **↑** while the loop plays. The drums and voices rise in pitch together,
 and the banana keeps dancing right through the tempo change.
+
+[lint-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/yeah-wooh/lint.yml?label=lint&logo=github&style=flat-square
+[lint-url]: https://github.com/c3-oss/yeah-wooh/actions/workflows/lint.yml
+[test-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/yeah-wooh/test.yml?label=test&logo=github&style=flat-square
+[test-url]: https://github.com/c3-oss/yeah-wooh/actions/workflows/test.yml
+[release-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/yeah-wooh/release.yml?label=release&logo=github&style=flat-square
+[release-url]: https://github.com/c3-oss/yeah-wooh/actions/workflows/release.yml
 
 ## Get the sampler
 
@@ -58,6 +66,14 @@ place in the break.
 
 [Build and install](docs/build.md) · [Audio and animation](docs/architecture.md) · [Development and releases](docs/development.md)
 
+## Documentation map
+
+[Documentation index](docs/README.md)
+
+- [Build and install](docs/build.md)
+- [Audio and animation](docs/architecture.md)
+- [Development and releases](docs/development.md)
+
 ## Music credits
 
 - **Drum loop** — Gregory Coleman played the [Amen break](https://www.reasonstudios.com/news/post/jungle-101-the-beat)
@@ -73,3 +89,8 @@ The original code and documentation use [CC0 1.0](LICENSE).
 The [Dancing Banana](https://trymstene.com/dancing-banana-gif-meme/) is by Trym Stene.
 [Dogica Pixel](assets/font/OFL.txt) is by Roberto Mocci.
 See [NOTICE](NOTICE) for recording credits and asset terms.
+
+[![License][cc-shield]][cc-url]
+
+[cc-shield]: .github/assets/cc-0.svg
+[cc-url]: https://creativecommons.org/publicdomain/zero/1.0/

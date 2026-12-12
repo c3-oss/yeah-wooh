@@ -1,5 +1,7 @@
 # Build and install
 
+[Documentation index](README.md)
+
 Use Node.js 24 with npm. The commands below run from the repository root.
 The build embeds the font, eight dance frames and three audio samples.
 Once built, each app runs offline.
