@@ -47,11 +47,18 @@ cp build/linux.png docs/images/linux.png
 The smoke test uses the SDL dummy audio driver. Listening on a real device
 remains useful for checking output latency, volume and clicks during tempo changes.
 
-## Release process
+## GitHub Pages
 
 The Lint and Test workflows run on pull requests and pushes to `master`.
 The Test workflow uploads packages for each platform. Artifacts remain available
 for seven days.
+
+After Test succeeds on the latest push to `master`, the [Pages workflow](../.github/workflows/pages.yml)
+publishes the tested web package at [c3-oss.github.io/yeah-wooh](https://c3-oss.github.io/yeah-wooh/).
+The site serves the standalone HTML, [credits](https://c3-oss.github.io/yeah-wooh/NOTICE.txt)
+and license files over HTTPS. Click **Play** or press **Space** to start the audio.
+
+## Release process
 
 1. Set the same semantic version in `package.json` and the macOS
    `CFBundleShortVersionString`. Refresh the lockfile with `npm install --package-lock-only`.

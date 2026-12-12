@@ -7,11 +7,15 @@
 
 A pocket sampler for the Amen Break, two vocal hits and one dancing banana.
 
+**[Play in your browser](https://c3-oss.github.io/yeah-wooh/)** · Press **Space** or tap **Play** to start the audio.
+
 <p align="center">
-  <img src="docs/images/sampler.png" width="820" alt="Yeah! Wooh! playing the Amen Break at 130 BPM with orange and purple vocal pads">
+  <a href="https://c3-oss.github.io/yeah-wooh/">
+    <img src="docs/images/sampler.png" width="820" alt="Open Yeah! Wooh! and play the Amen Break at 130 BPM">
+  </a>
 </p>
 
-Press **Space** to start. Tap **Q** on the first beat and **W** on the next.
+Tap **Q** on the first beat and **W** on the next.
 Hold **↑** while the loop plays. The drums and voices rise in pitch together,
 and the banana keeps dancing right through the tempo change.
 
