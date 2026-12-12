@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>Yeah-Wooh</string>
+  <key>CFBundleIconFile</key><string>banana.icns</string>
+  <key>CFBundleIdentifier</key><string>io.github.c3-oss.yeah-wooh</string>
+  <key>CFBundleName</key><string>Yeah! Wooh!</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.2.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
