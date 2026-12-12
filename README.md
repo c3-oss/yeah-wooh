@@ -1,8 +1,8 @@
+# `yeah-wooh`
+
 [![Lint][lint-shield]][lint-url]
 [![Test][test-shield]][test-url]
 [![Release][release-shield]][release-url]
-
-# `yeah-wooh`
 
 > a pocket sampler for the Amen Break, two vocal hits and one dancing banana
 
@@ -27,7 +27,6 @@ and the banana keeps dancing right through the tempo change.
 [release-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/yeah-wooh/release.yml?label=release&logo=github&style=flat-square
 [release-url]: https://github.com/c3-oss/yeah-wooh/actions/workflows/release.yml
 
-
 ## Get the sampler
 
 Get a build from [GitHub Releases](https://github.com/c3-oss/yeah-wooh/releases)
@@ -44,7 +43,6 @@ Unzip the artifact first if you downloaded it from Actions.
 The macOS app uses an ad hoc signature. Gatekeeper may block downloaded copies.
 The [build guide](docs/build.md) covers local builds and installation.
 
-
 ## Play
 
 | Keyboard | On screen | What happens |
@@ -59,7 +57,6 @@ The [build guide](docs/build.md) covers local builds and installation.
   <img src="docs/images/loop.gif" width="668" alt="The playhead and eight dance poses moving in sync with the eight-beat loop">
 </p>
 
-
 ## Under the hood
 
 The sampler grew out of a 2024 desktop experiment. A single C mixer now drives
@@ -69,7 +66,6 @@ place in the break.
 
 [Build and install](docs/build.md) · [Audio and animation](docs/architecture.md) · [Development and releases](docs/development.md)
 
-
 ## Documentation map
 
 [Documentation index](docs/README.md)
@@ -77,7 +73,6 @@ place in the break.
 - [Build and install](docs/build.md)
 - [Audio and animation](docs/architecture.md)
 - [Development and releases](docs/development.md)
-
 
 ## Music credits
 
@@ -87,7 +82,6 @@ place in the break.
   shouts “Woo!” (W) on **Lyn Collins**’ 1972 single
   [“Think (About It)”](https://splice.com/blog/one-shots-lyn-collins/).
   Brown also wrote and produced the song.
-
 
 ## Artwork, type and licensing
 
