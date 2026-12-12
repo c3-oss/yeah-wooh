@@ -1,0 +1,49 @@
+name: Pages
+
+on:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  prepare:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_sha == github.sha
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: package-web
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Extract the tested sampler and credits
+        run: |
+          mkdir site
+          unzip -p ./yeah-wooh_*_web.zip index.html > site/index.html
+          unzip -p ./yeah-wooh_*_web.zip NOTICE > site/NOTICE.txt
+          unzip -p ./yeah-wooh_*_web.zip LICENSE > site/LICENSE.txt
+          unzip -p ./yeah-wooh_*_web.zip OFL.txt > site/OFL.txt
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: github-pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
